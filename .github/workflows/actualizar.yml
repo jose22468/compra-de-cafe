@@ -1,0 +1,59 @@
+name: Actualizar mercado y publicar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['data.json', 'seed.js']
+  schedule:
+    - cron: '17 12,17,22 * * 1-5'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: radar-cafetero-pages
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Consultar precio oficial
+        id: update
+        continue-on-error: true
+        run: node scripts/update.mjs
+
+      - name: Guardar historial si se actualizó
+        if: steps.update.outcome == 'success'
+        run: |
+          git config user.name 'Radar Cafetero Bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data.json seed.js
+          if ! git diff --cached --quiet; then
+            git commit -m 'Actualizar datos oficiales del café'
+            git push origin HEAD:main
+          fi
+
+      - name: Preparar sitio estático
+        run: |
+          mkdir -p public
+          cp index.html styles.css app.js seed.js data.json public/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
