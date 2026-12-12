@@ -2,7 +2,7 @@ window.INITIAL_MARKET = {
   "schema": 1,
   "source": "https://federaciondecafeteros.org/transparencia-fepc/",
   "historySource": "https://mas57.co/precio-del-cafe",
-  "checkedAt": "2026-12-11T05:52:32.004Z",
+  "checkedAt": "2026-12-12T05:53:54.822Z",
   "history": [
     {
       "date": "2026-11-06",
@@ -119,6 +119,12 @@ window.INITIAL_MARKET = {
       "price": 2180000,
       "ny": 275.55,
       "fx": 3527.6
+    },
+    {
+      "date": "2026-12-11",
+      "price": 2140000,
+      "ny": 273.1,
+      "fx": 3489.1
     }
   ]
 };
