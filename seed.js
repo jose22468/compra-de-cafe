@@ -2,7 +2,7 @@ window.INITIAL_MARKET = {
   "schema": 1,
   "source": "https://federaciondecafeteros.org/transparencia-fepc/",
   "historySource": "https://mas57.co/precio-del-cafe",
-  "checkedAt": "2026-12-29T19:57:27.341Z",
+  "checkedAt": "2026-12-30T02:41:59.319Z",
   "history": [
     {
       "date": "2026-11-06",
